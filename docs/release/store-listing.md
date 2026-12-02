@@ -22,8 +22,8 @@ No real-money purchases. Optional rewarded ads can double your coin rewards, and
 
 **Category:** Games > Casual (alternate: Simulation)
 **Tags:** casual, collection, gacha, cute
-**Contact email:** [SUPPORT EMAIL]
-**Privacy policy URL:** [HOSTED URL of privacy-policy.html]
+**Contact email:** aldair.creado20@gmail.com
+**Privacy policy URL:** https://al-creado.github.io/GeodeGenesis/release/privacy-policy.html (GitHub Pages, source: `docs` folder)
 
 ## Graphics (all in `store/`)
 - App icon 512x512: `play-icon-512.png`

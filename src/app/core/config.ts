@@ -193,7 +193,10 @@ export const GAME_CONFIG: GameConfig = {
     },
   },
   pity: { emeraldOrBetter: 10, rubyOrBetter: 50 },
-  legal: { privacyPolicyUrl: '', supportEmail: '' },
+  legal: {
+    privacyPolicyUrl: 'https://al-creado.github.io/GeodeGenesis/release/privacy-policy.html',
+    supportEmail: 'aldair.creado20@gmail.com',
+  },
   duplicates: {
     maxLevel: 10,
     shardsPerDuplicate: { quartz: 1, amethyst: 3, emerald: 10, ruby: 30, diamond: 100 },

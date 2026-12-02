@@ -369,9 +369,11 @@ describe('screens', () => {
       expect(el.textContent).toContain('Shards can buy a gem');
     });
 
-    it('hides the privacy policy link until a URL is configured, and ad privacy options until required', () => {
+    it('links to the privacy policy, and hides ad privacy options until required', () => {
       const el = render(Settings);
-      expect(el.textContent).not.toContain('Privacy policy');
+      const link = [...el.querySelectorAll('a')].find((a) => a.textContent?.includes('Privacy policy'));
+      expect(link?.getAttribute('href')).toBe(GAME_CONFIG.legal.privacyPolicyUrl);
+      expect(GAME_CONFIG.legal.privacyPolicyUrl).toMatch(/^https:\/\/.+\/privacy-policy\.html$/);
       expect(el.textContent).not.toContain('Ad privacy options');
     });
 

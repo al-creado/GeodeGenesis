@@ -9,7 +9,7 @@ Status key: **[you]** needs your accounts or decisions, **[repo]** already done 
 - [repo] Launcher icons (adaptive + legacy + round), splash images, Play icon, feature graphic and 5 screenshots, generated from the game art: `npm run build && npm run assets` (see `tools/generate-store-assets.js`). Files are in `store/`.
 - [repo] Release signing hook in `android/app/build.gradle` (reads `android/keystore.properties`, which is git-ignored). `versionCode 1`, `versionName 1.0.0`.
 - [repo] Ad consent (Google UMP) for EEA/UK users, with an "Ad privacy options" button in Settings when required.
-- [repo] Privacy policy draft: `docs/release/privacy-policy.html`.
+- [repo] Privacy policy: `docs/release/privacy-policy.html` (filled in, no date).
 - [repo] Draft answers: `data-safety.md`, `content-rating.md`, `store-listing.md`.
 
 ## 1. Accounts [you]
@@ -29,7 +29,7 @@ Status key: **[you]** needs your accounts or decisions, **[repo]** already done 
    - A unit test (`admob-ad.service.spec.ts`) fails if test ids and `useTestAds` disagree, so you can't half-switch.
    - Never click your own live ads. Add your phone as an AdMob test device while testing.
 2. [ ] **Firebase:** paste the web config into `src/app/firebase.config.ts`, enable Anonymous auth, deploy `firestore.rules`, add the `economy_config` Remote Config parameter. Restrict the web API key to your app in Google Cloud Console (APIs and services > Credentials).
-3. [ ] **Privacy policy URL:** fill the placeholders in `privacy-policy.html`, host it, then set `legal.privacyPolicyUrl` and `legal.supportEmail` in `src/app/core/config.ts` (Settings then shows the link) and enter the same URL in Play Console.
+3. [x] **Privacy policy:** filled in with your name and support email, and the URL and email are set in `src/app/core/config.ts` (Settings shows the link). Still to do: turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main` or `testing`, folder `/docs`), open `https://al-creado.github.io/GeodeGenesis/release/privacy-policy.html` to confirm it loads, then enter that same URL in Play Console. Merge `testing` into `main` first if Pages publishes from `main`.
 4. [ ] Bump `versionCode` (must increase on every upload) and `versionName` in `android/app/build.gradle`, and `version` in `package.json`.
 
 ## 4. Signing and building the bundle [you]
