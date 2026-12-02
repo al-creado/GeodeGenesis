@@ -4,16 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geode Genesis Privacy Policy</title>
+<meta name="theme-color" content="#2A1C14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
 <style>
-  body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; color: #2a1c14; }
-  h1 { font-size: 28px; } h2 { font-size: 20px; margin-top: 32px; }
-  table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #c9b8a4; padding: 6px 8px; text-align: left; vertical-align: top; }
+  /* The game's own cave palette. */
+  :root {
+    --bg: #2a1c14; --card: #3e2a1e; --line: #5c402d; --deep: #1c120c;
+    --text: #f6e7d0; --muted: #cdb397; --gold: #f2b84b; --ink: #24160f;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 600; line-height: 1.6; font-size: 17px;
+  }
+  .teeth { height: 44px; }
+  .teeth svg { display: block; width: 100%; height: 100%; }
+  main { max-width: 740px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-left, 0px)) 72px max(16px, env(safe-area-inset-right, 0px)); }
+  .brand { display: flex; align-items: center; gap: 12px; margin: 20px 0 6px; }
+  .brand svg { width: 44px; height: 44px; flex: none; }
+  .brand span { color: var(--muted); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 0 0 14px; font-size: clamp(30px, 6vw, 42px); font-weight: 800; line-height: 1.1; color: var(--gold); text-wrap: balance; }
+  h2 { margin: 0 0 10px; font-size: 21px; font-weight: 800; }
+  section, .intro { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 14px 0; }
+  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+  ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  a { color: var(--gold); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+  em { font-style: normal; color: var(--gold); }
+  .tablewrap { overflow-x: auto; margin: 4px 0 12px; border: 2px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { background: var(--deep); color: var(--gold); font-weight: 800; }
+  tr:last-child td { border-bottom: 0; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 14px; text-align: center; }
 </style>
 </head>
 <body>
-<h1>Geode Genesis Privacy Policy</h1>
-<p>Geode Genesis ("the game") is published by Aldair Creado ("we"). You can contact us at <a href="mailto:aldair.creado20@gmail.com">aldair.creado20@gmail.com</a>.</p>
+<div class="teeth" aria-hidden="true"><svg viewBox="0 0 400 44" preserveAspectRatio="none"><path fill="#1c120c" d="M0 0H400V3 L388 24 L376 3 L362 18 L350 3 L333 40 L318 3 L303 14 L290 3 L270 34 L254 3 L238 20 L222 3 L204 42 L186 3 L170 16 L154 3 L136 30 L118 3 L102 22 L86 3 L66 36 L48 3 L30 16 L14 3 L0 26Z"/></svg></div>
+<main>
+<div class="brand">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L88 40 L50 96 L12 40 Z" fill="#E4EEFF" stroke="#24160F" stroke-width="5" stroke-linejoin="round"/><path d="M50 4 L12 40 H88 Z" fill="#fff" fill-opacity=".6"/><circle cx="38" cy="58" r="5" fill="#24160F"/><circle cx="62" cy="58" r="5" fill="#24160F"/><circle cx="36.5" cy="56.5" r="1.8" fill="#fff"/><circle cx="60.5" cy="56.5" r="1.8" fill="#fff"/><path d="M42 72 Q50 78 58 72" fill="none" stroke="#24160F" stroke-width="4" stroke-linecap="round"/></svg>
+  <span>Geode Genesis</span>
+</div>
+<h1>Privacy Policy</h1>
+<div class="intro"><p>Geode Genesis ("the game") is published by Aldair Creado ("we"). You can contact us at <a href="mailto:aldair.creado20@gmail.com">aldair.creado20@gmail.com</a>.</p></div>
 
+<section>
 <h2>Summary</h2>
 <ul>
   <li>The game has no sign-up. We do not ask for your name, email, phone number or precise location.</li>
@@ -22,37 +62,49 @@
   <li>The game shows optional rewarded ads through Google AdMob. Ads never change your pull odds.</li>
   <li>The game is meant for players aged 13 and over.</li>
 </ul>
-
+</section>
+<section>
 <h2>What we and our service providers process</h2>
-<table>
+<div class="tablewrap"><table>
 <tr><th>Data</th><th>Why</th><th>Who</th></tr>
 <tr><td>Game progress (coins, shards, collected gems and levels, crew, settings, timestamps) stored on your device</td><td>To let you play and continue where you left off</td><td>Stays on your device</td></tr>
 <tr><td>Anonymous user ID (random, no link to your identity) and the cloud copy of your game progress</td><td>Cloud save and restoring progress</td><td>Google Firebase Authentication and Cloud Firestore</td></tr>
 <tr><td>Firebase installation ID and basic device/app information (app version, OS version, language)</td><td>Delivering game balance settings (Remote Config) and keeping the service working</td><td>Google Firebase Remote Config</td></tr>
 <tr><td>IP address (processed by Google when the app connects to its services)</td><td>Delivering the service, security and approximate region</td><td>Google Firebase, Google AdMob</td></tr>
 <tr><td>Advertising ID, device information and ad interactions</td><td>Showing and measuring rewarded ads, preventing fraud</td><td>Google AdMob</td></tr>
-</table>
+</table></div>
 <p>We do not sell your personal data. Data is encrypted in transit.</p>
-
+</section>
+<section>
 <h2>Ads and consent</h2>
 <p>The game uses Google AdMob for optional rewarded ads. In the European Economic Area, the United Kingdom and similar regions we ask for your consent with Google's consent form before requesting ads, and you can change your choice at any time under <em>Settings &gt; Ad privacy options</em> when it is shown. You can also turn off ads in Settings. On Android you can reset or opt out of personalized advertising in your device's Google settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data from ads</a>.</p>
-
+</section>
+<section>
 <h2>Cloud save</h2>
 <p>When cloud save is available, your progress is stored under a random anonymous ID. Because there is no account, uninstalling the game can remove your access to that cloud copy. You can turn cloud save off and delete your cloud data at any time in the game under <em>Settings &gt; Cloud save &gt; Delete my cloud data</em>. This deletes the cloud copy and the anonymous account; your progress on your device stays.</p>
-
+</section>
+<section>
 <h2>How long we keep data</h2>
 <p>Cloud save data is kept until you delete it in the game, ask us to delete it, or the game stops operating. Data held by Google for ads and analytics follows Google's own retention policies.</p>
-
+</section>
+<section>
 <h2>Your choices and rights</h2>
 <p>You can clear the game's data on your device at any time (<em>Settings &gt; Reset progress</em>, or uninstall the game) and delete your cloud data in the game (<em>Settings &gt; Cloud save &gt; Delete my cloud data</em>). If you can no longer open the game (for example you uninstalled it), email <a href="mailto:aldair.creado20@gmail.com">aldair.creado20@gmail.com</a> with the anonymous ID if you have it; we cannot identify a save without it. Depending on where you live you may also have rights to access, correct or delete personal data and to object to certain processing; contact us to exercise them.</p>
-
+</section>
+<section>
 <h2>Children</h2>
 <p>The game is not directed to children under 13, and we do not knowingly collect personal data from them. If you believe a child has used the game, contact us and we will help remove any cloud data.</p>
-
+</section>
+<section>
 <h2>Changes</h2>
 <p>If we change this policy we will update this page and, for significant changes, tell you in the game.</p>
-
+</section>
+<section>
 <h2>Contact</h2>
 <p>Aldair Creado, <a href="mailto:aldair.creado20@gmail.com">aldair.creado20@gmail.com</a></p>
+</section>
+
+<footer>Geode Genesis</footer>
+</main>
 </body>
 </html>
