@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.geodegenesis.app',
+  appId: 'com.al.geodegenesis',
   appName: 'Geode Genesis',
   webDir: 'dist/geode-genesis/browser',
   backgroundColor: '#2A1C14',

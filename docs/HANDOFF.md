@@ -2,6 +2,9 @@
 
 A new session starts in a fresh container and may land on the wrong branch, so the state of the project lives here and in `CLAUDE.md`, not in anyone's memory.
 
+## App id
+The Android package name is `com.al.geodegenesis` (fixed by the Play Console app, it cannot be changed later). It is set in `capacitor.config.ts`, `android/app/build.gradle` and `android/app/src/main/java/com/al/geodegenesis/MainActivity.java`, and as `PACKAGE_NAME` in `.github/workflows/android-release.yml`.
+
 ## Branches
 - **`testing`** is the working branch. It has all current work. Start every session with `git fetch origin testing && git checkout -B testing origin/testing`.
 - `claude/modest-johnson-0gdtv3` is the original session branch and is old (it stops at Stage 6).

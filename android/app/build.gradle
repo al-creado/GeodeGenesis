@@ -8,10 +8,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.geodegenesis.app"
+    namespace = "com.al.geodegenesis"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.geodegenesis.app"
+        applicationId "com.al.geodegenesis"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // CI passes -PversionCode=<n> so every upload is higher than the last. Local builds use 1.

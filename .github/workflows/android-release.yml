@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PACKAGE_NAME: com.geodegenesis.app
+  PACKAGE_NAME: com.al.geodegenesis
   # Keeps run numbers above any version code you uploaded by hand. Raise it if Play ever says the code is too low.
   VERSION_CODE_OFFSET: 100
 

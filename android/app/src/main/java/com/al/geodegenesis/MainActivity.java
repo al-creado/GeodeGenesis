@@ -1,4 +1,4 @@
-package com.geodegenesis.app;
+package com.al.geodegenesis;
 
 import com.getcapacitor.BridgeActivity;
 
