@@ -14,7 +14,8 @@ android {
         applicationId "com.geodegenesis.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // CI passes -PversionCode=<n> so every upload is higher than the last. Local builds use 1.
+        versionCode((project.findProperty('versionCode') ?: '1') as Integer)
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

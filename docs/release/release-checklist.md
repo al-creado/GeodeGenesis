@@ -60,6 +60,7 @@ Enroll in **Play App Signing** when you create the app in Play Console (default 
 - [ ] Link AdMob to the Play listing once it is published or in testing.
 
 ## 6. Internal testing track [you]
+See also `ci-publishing.md` to automate uploads from GitHub.
 1. Play Console > Testing > **Internal testing** > Create new release.
 2. Upload `app-release.aab`, add release notes, save and roll out.
 3. Testers tab: create an email list (up to 100 testers) and share the opt-in link.

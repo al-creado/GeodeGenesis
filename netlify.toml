@@ -1,0 +1,15 @@
+# Hosts the web build of the game (a playable preview with local saves and no ads).
+# Connect the repo in Netlify once (Add new site > Import from Git) and every push to a branch you pick
+# is built and deployed automatically. Pull requests get their own deploy previews.
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist/geode-genesis/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Single-page app: every path serves index.html so /pulls, /daily and so on work on reload.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

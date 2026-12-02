@@ -1,0 +1,47 @@
+name: Build signed Android bundle
+description: Builds the web app, syncs Capacitor, and produces a signed release .aab
+inputs:
+  version-code:
+    required: true
+    description: Integer version code, higher than every earlier upload
+  keystore-base64:
+    required: true
+    description: Upload keystore, base64 encoded
+  keystore-password:
+    required: true
+    description: Keystore password
+  key-alias:
+    required: true
+    description: Key alias
+  key-password:
+    required: true
+    description: Key password
+runs:
+  using: composite
+  steps:
+    - name: Write signing config
+      shell: bash
+      env:
+        KEYSTORE_B64: ${{ inputs.keystore-base64 }}
+        STORE_PASS: ${{ inputs.keystore-password }}
+        KEY_ALIAS: ${{ inputs.key-alias }}
+        KEY_PASS: ${{ inputs.key-password }}
+      run: |
+        echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+        {
+          echo "storeFile=$RUNNER_TEMP/upload.jks"
+          echo "storePassword=$STORE_PASS"
+          echo "keyAlias=$KEY_ALIAS"
+          echo "keyPassword=$KEY_PASS"
+        } > android/keystore.properties
+    - name: Build web app and sync Capacitor
+      shell: bash
+      run: npm run android:sync
+    - name: Build release bundle
+      shell: bash
+      working-directory: android
+      run: ./gradlew bundleRelease -PversionCode=${{ inputs.version-code }}
+    - name: Remove signing files
+      if: always()
+      shell: bash
+      run: rm -f android/keystore.properties "$RUNNER_TEMP/upload.jks"
