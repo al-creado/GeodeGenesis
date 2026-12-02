@@ -12,6 +12,11 @@ Two workflows live in `.github/workflows/`:
 - Until the secrets below exist, both only run the tests and print a notice. Nothing is published.
 - Play still reviews production releases, so a tag does not go live instantly.
 
+## Get your first signed bundle (needs only the 4 signing secrets)
+Do steps 2 and 4 below with the four `ANDROID_*` secrets only. Then open the repo's **Actions** tab, choose **Build signed AAB**, click **Run workflow**, and download the `geode-genesis-release-aab` artifact when it finishes (it is kept for 14 days). Upload that `app-release.aab` to Play Console by hand. The `PLAY_SERVICE_ACCOUNT_JSON` secret is only needed later, for automatic uploads.
+
+The bundle still contains Google's test ads. That is fine for Internal testing, but do not promote it to production.
+
 ## One-time setup (in this order)
 
 ### 1. Create the app in Play Console and publish the first build by hand
