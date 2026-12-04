@@ -25,6 +25,7 @@ A pure gacha (no idle or tap income). Tabs: Daily, Pulls (home), Vault (+ Shop),
 - **Never run:** the Android build (no Android SDK in the authoring environment), AdMob ads, Firebase, and the CI publishing workflow. Treat `docs/release/release-checklist.md` section 7 as required.
 
 ## Publishing
+Rule: before merging to `main`, show the current version and ask the owner which version they want (see `CLAUDE.md`). Use `[skip ci]` in docs-only commit messages.
 Pushes to `testing` build a signed bundle and upload it to the Play Closed testing track (`.github/workflows/android-release.yml`, secrets and setup in `docs/release/ci-publishing.md`).
 
 ## Still to do, in order

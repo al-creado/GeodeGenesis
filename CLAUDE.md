@@ -5,6 +5,8 @@ Cozy mobile gacha sim for Android. Angular (standalone, signals, strict TS) + Ca
 ## Workflow
 - Work in stages (README). Finish and test a stage, then STOP and summarize before starting the next.
 - Ask the user before any big decision not covered by the README/spec.
+- **Before merging `testing` into `main` (or pushing a `v*` tag), always show the user the current version and ask which version they want. Wait for the answer, update the version if they ask, and only then merge.** The version is `versionName` in `android/app/build.gradle` and `version` in `package.json` (keep them equal). `versionCode` is automatic (GitHub run number + 100) and must never be edited by hand.
+- Every push to `testing` builds and uploads to the Play Closed testing track. Docs-only commits should say `[skip ci]` in the message so they do not publish a new build (a new upload can restart Google's review).
 - Node >= 22.22.3 or 24 is required by the Angular CLI. Tests: `npm test -- --watch=false` (Vitest via `ng test`).
 
 ## Architecture rules (do not break)
