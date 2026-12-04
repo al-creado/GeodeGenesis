@@ -7,7 +7,7 @@ Two workflows live in `.github/workflows/`:
 | `ci.yml` | every push and pull request (except `testing` and `v*` tags) | tests + web build |
 | `android-release.yml` | push to `testing`, or a tag like `v1.0.1` | tests, then publishes (see below) |
 
-- **Push to `testing`** builds a signed `.aab` and uploads it to the Play **internal testing** track.
+- **Push to `testing`** builds a signed `.aab` and uploads it to the Play **Closed testing** track (called `alpha`, the default closed track). To use another track, add a repository variable `PLAY_TRACK` (Settings > Secrets and variables > Actions > Variables), for example `internal` or the name of a custom closed track. Release notes come from `distribution/whatsnew/whatsnew-en-US`.
 - **Push a tag `v*`** (for example `git tag v1.0.1 && git push origin v1.0.1`) builds and uploads to **production** as a **10% staged rollout**, but only after someone approves the `production` environment. It refuses to run if Google's test ad ids are still in the config.
 - Until the secrets below exist, both only run the tests and print a notice. Nothing is published.
 - Play still reviews production releases, so a tag does not go live instantly.
@@ -59,7 +59,13 @@ Repository Settings > Secrets and variables > Actions > New repository secret:
 `release-checklist.md` section 3: real AdMob app id and rewarded unit id, `useTestAds: false`. The workflow blocks a production release until this is done.
 
 ### 7. Try it
-Push to `testing`. In the Actions tab, the `Android release` run should go green and a new build should appear under Play Console > Testing > Internal testing within a few minutes.
+Push to `testing`. In the Actions tab, the `Android release` run should go green and a new build should appear under Play Console > Testing > Closed testing within a few minutes (testers still get it after Google's review of that track).
+
+## Closed testing specifics
+- **Create the track first:** in Play Console > Testing > Closed testing, create the track (the default one is named "Alpha"), add a testers email list, and publish a first release by hand with the `.aab` from the "Build signed AAB" workflow. Google's API only works on an app that already has a release.
+- **Custom track name:** if you made your own closed track, set `PLAY_TRACK` to its exact name.
+- **Draft app error:** if the run fails with "Only releases with status draft may be created on a draft app", set the variable `PLAY_RELEASE_STATUS` to `draft`, then open the draft in Play Console and click Roll out.
+- **Testers:** testers get the build after Google's review of the track update, which can take hours to days the first time.
 
 ## Troubleshooting
 - **"Version code has already been used":** raise `VERSION_CODE_OFFSET` in `android-release.yml` above your highest uploaded code. Codes are `run number + offset`.

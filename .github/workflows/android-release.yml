@@ -1,6 +1,6 @@
 name: Android release
 
-# testing branch  -> Google Play INTERNAL testing track (automatic)
+# testing branch  -> Google Play CLOSED testing track (automatic; track name comes from the PLAY_TRACK variable, default "alpha")
 # tag v*          -> Google Play PRODUCTION, 10% staged rollout (needs approval on the "production" environment)
 #
 # Until the secrets in docs/release/ci-publishing.md are added, this only runs the tests.
@@ -48,8 +48,8 @@ jobs:
             echo "::notice::Publishing is not set up yet (missing secrets), so only the tests ran. See docs/release/ci-publishing.md."
           fi
 
-  internal:
-    name: Publish to internal testing
+  closed-testing:
+    name: Publish to closed testing
     needs: test
     if: needs.test.outputs.can_publish == 'true' && github.ref == 'refs/heads/testing'
     runs-on: ubuntu-latest
@@ -74,14 +74,18 @@ jobs:
           keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
           key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      - name: Upload to Google Play (internal)
+      - name: Upload to Google Play (closed testing)
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ${{ env.PACKAGE_NAME }}
           releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
-          track: internal
-          status: completed
+          # "alpha" is the default Closed testing track. Set the repo variable PLAY_TRACK to use another track
+          # (for example "internal" or the name of a custom closed track), and PLAY_RELEASE_STATUS to "draft" if Play
+          # says the app is still in draft.
+          track: ${{ vars.PLAY_TRACK || 'alpha' }}
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          whatsNewDirectory: distribution/whatsnew
 
   production:
     name: Publish to production (staged)
