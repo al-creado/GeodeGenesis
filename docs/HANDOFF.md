@@ -24,6 +24,9 @@ A pure gacha (no idle or tap income). Tabs: Daily, Pulls (home), Vault (+ Shop),
 - Verified: 331 unit tests, web build, and real-browser play-throughs of every screen.
 - **Never run:** the Android build (no Android SDK in the authoring environment), AdMob ads, Firebase, and the CI publishing workflow. Treat `docs/release/release-checklist.md` section 7 as required.
 
+## Publishing
+Pushes to `testing` build a signed bundle and upload it to the Play Closed testing track (`.github/workflows/android-release.yml`, secrets and setup in `docs/release/ci-publishing.md`).
+
 ## Still to do, in order
 1. Follow `docs/release/ci-publishing.md` (Play Console app, keystore, service account, GitHub secrets).
 2. Replace Google's test AdMob ids with real ones (`release-checklist.md` section 3).
